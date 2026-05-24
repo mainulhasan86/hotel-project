@@ -1516,6 +1516,19 @@ select:focus, textarea:focus {
 .badge.partial { box-shadow: 0 1px 4px rgba(154,112,0,.15); }
 .badge.unpaid { box-shadow: 0 1px 4px rgba(192,57,43,.15); }
 
+
+/* Hotel Nav Responsive */
+#hotelNav button::-moz-focus-inner{border:0;}
+#hotelApp [id^="htab-"]:hover{background:rgba(201,168,76,.14)!important;color:#fff!important;}
+@media(max-width:1280px){
+  #hotelApp .hotel-brand-text{display:none!important;}
+  #hotelApp [id^="htab-"]{padding:0 11px!important;}
+}
+@media(max-width:1060px){
+  #hotelApp .htab-label{display:none!important;}
+  #hotelApp [id^="htab-"]{padding:0 12px!important;}
+  #hotelApp .hotel-btn-label{display:none!important;}
+}
 </style>
 </head>
 <body>
@@ -2470,46 +2483,42 @@ select:focus, textarea:focus {
 <div style="display:flex;flex-direction:column;min-height:100vh;background:var(--bg)">
 
 <!-- HOTEL TOP NAV -->
-<nav style="background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,var(--navy4) 100%);border-bottom:2px solid var(--gold);padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;position:sticky;top:0;z-index:100;box-shadow:0 4px 24px rgba(0,0,0,.4);flex-wrap:wrap;">
-  <!-- Brand -->
-  <div class="hotel-brand" style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
-    <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:\'Playfair Display\',serif;font-size:15px;font-weight:700;color:var(--navy);box-shadow:0 3px 10px rgba(201,152,58,.35);">GA</div>
-    <div>
-      <div style="font-family:\'Playfair Display\',serif;font-size:14px;font-weight:700;color:#fff;line-height:1.1;">Grand Alayna</div>
-      <div style="font-size:9px;color:var(--gold2);letter-spacing:2px;text-transform:uppercase;">Hotel PMS</div>
+<nav id="hotelNav" style="background:#0d1b2e;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(201,168,76,.25);box-shadow:0 2px 20px rgba(0,0,0,.5);">
+  <div style="display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;height:54px;padding:0 16px;gap:0;">
+    <div style="display:flex;align-items:center;gap:10px;padding-right:16px;border-right:1px solid rgba(201,168,76,.2);">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#C9A84C,#E8C96A);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#0d1b2e;flex-shrink:0;">GA</div>
+      <div class="hotel-brand-text" style="line-height:1.2;">
+        <div style="font-size:8px;color:#C9A84C;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;">Hotel</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#fff;white-space:nowrap;">The Grand Alayna</div>
+      </div>
     </div>
-  </div>
-  <!-- Tabs -->
-  <div class="hotel-nav-tabs" style="display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.25);border-radius:10px;padding:4px;flex:1;justify-content:center;max-width:700px;overflow-x:auto;scrollbar-width:none;">
-    <button id="htab-frontdesk" onclick="h_switchTab('frontdesk')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:linear-gradient(135deg,rgba(201,152,58,.3),rgba(201,152,58,.18));color:var(--gold2);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:700;white-space:nowrap;"><i class="ti ti-home-2" ></i> Desk</button>
-    <button id="htab-bookings" onclick="h_switchTab('bookings')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-calendar-event" ></i> Bookings</button>
-    <button id="htab-crm" onclick="h_switchTab('crm')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-heart" ></i> CRM</button>
-    <button id="htab-marketing" onclick="h_switchTab('marketing')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-speakerphone" ></i> Marketing</button>
-    <div style="width:1px;height:24px;background:rgba(201,152,58,.2);margin:0 2px;flex-shrink:0;"></div>
-    <button id="htab-finance" onclick="h_switchTab('finance')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-chart-bar" ></i> Finance</button>
-    <button id="htab-expenses" onclick="h_switchTab('expenses')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-receipt-2" ></i> Expenses</button>
-    <button id="htab-invoice" onclick="h_switchTab('invoice')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-file-invoice" ></i> Invoice</button>
-    <div style="width:1px;height:24px;background:rgba(201,152,58,.2);margin:0 2px;flex-shrink:0;"></div>
-    <button id="htab-insights" onclick="h_switchTab('insights')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-bulb" ></i> Insights</button>
-    <button id="htab-settings" onclick="h_switchTab('settings')" style="display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:7px;border:1px solid transparent;background:transparent;color:rgba(255,255,255,.92);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3);"><i class="ti ti-settings-2" ></i> Settings</button>
-  </div>
-  <!-- Right -->
-  <div class="hotel-nav-right" style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-    <div class="pending-pill" id="pending-pill" onclick="h_switchTab('bookings');document.getElementById('bk-filter').value='pending-payment';renderBookings()">
-      <i class="ti ti-alert-triangle"></i> <span id="pending-count">0</span> pending
+    <div style="display:flex;align-items:center;justify-content:center;overflow:hidden;">
+      <div style="display:flex;align-items:center;height:100%;overflow-x:auto;scrollbar-width:none;">
+        <button id="htab-frontdesk" onclick="h_switchTab('frontdesk')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid #C9A84C;background:rgba(201,168,76,.08);color:#E8C96A;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:700;white-space:nowrap;flex-shrink:0;"><i class="ti ti-home-2"></i><span class="htab-label">Desk</span></button>
+        <button id="htab-bookings" onclick="h_switchTab('bookings')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-calendar-event"></i><span class="htab-label">Bookings</span></button>
+        <button id="htab-crm" onclick="h_switchTab('crm')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-heart"></i><span class="htab-label">CRM</span></button>
+        <button id="htab-marketing" onclick="h_switchTab('marketing')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-speakerphone"></i><span class="htab-label">Marketing</span></button>
+        <div style="width:1px;height:20px;background:rgba(201,168,76,.25);flex-shrink:0;"></div>
+        <button id="htab-expenses" onclick="h_switchTab('expenses')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-receipt-2"></i><span class="htab-label">Expenses</span></button>
+        <button id="htab-invoice" onclick="h_switchTab('invoice')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-file-invoice"></i><span class="htab-label">Invoice</span></button>
+        <div style="width:1px;height:20px;background:rgba(201,168,76,.25);flex-shrink:0;"></div>
+        <button id="htab-insights" onclick="h_switchTab('insights')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-bulb"></i><span class="htab-label">Insights</span></button>
+        <button id="htab-settings" onclick="h_switchTab('settings')" style="display:flex;align-items:center;gap:5px;padding:0 16px;height:54px;border:none;border-bottom:3px solid transparent;background:transparent;color:rgba(255,255,255,.8);font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;font-weight:500;white-space:nowrap;flex-shrink:0;"><i class="ti ti-settings-2"></i><span class="htab-label">Admin</span></button>
+      </div>
     </div>
-    <div style="font-size:11px;color:rgba(255,255,255,.4);background:rgba(0,0,0,.2);padding:4px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.08);" id="topbar-date"></div>
-    <!-- Logged-in user chip -->
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:5px 11px;background:rgba(0,0,0,.22);border:1px solid rgba(201,152,58,.25);border-radius:9px;flex-shrink:0;">
-      <span id="h-nav-user" style="font-size:12px;font-weight:700;color:#f2dfc0;line-height:1;letter-spacing:.2px;"></span>
-      <span id="h-nav-role" style="font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:1px 6px;border-radius:8px;line-height:1.5;"></span>
+    <div style="display:flex;align-items:center;gap:8px;padding-left:16px;border-left:1px solid rgba(201,168,76,.2);">
+      <div id="pending-pill" class="pending-pill" onclick="h_switchTab('bookings')" style="cursor:pointer;font-size:10px;padding:3px 8px;white-space:nowrap;"><i class="ti ti-alert-triangle"></i><span id="pending-count">0</span></div>
+      <div style="display:flex;align-items:center;gap:5px;padding:4px 9px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:7px;">
+        <i class="ti ti-user-circle" style="color:#C9A84C;font-size:14px;flex-shrink:0;"></i>
+        <span id="h-nav-user" style="font-size:11px;font-weight:700;color:#fff;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis;"></span>
+        <span id="h-nav-role" style="display:none;"></span>
+      </div>
+      <button onclick="showNewBookingModal()" style="display:flex;align-items:center;gap:4px;padding:6px 12px;background:linear-gradient(135deg,#C9A84C,#E8C96A);border:none;border-radius:7px;color:#0d1b2e;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;"><i class="ti ti-plus"></i><span class="hotel-btn-label">Booking</span></button>
+      <button onclick="switchBusiness()" style="width:32px;height:32px;border-radius:7px;border:1px solid rgba(201,168,76,.25);background:transparent;color:#C9A84C;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;"><i class="ti ti-switch-horizontal"></i></button>
+      <button onclick="doLogout()" style="width:32px;height:32px;border-radius:7px;border:1px solid rgba(255,80,80,.2);background:transparent;color:rgba(255,120,120,.8);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;"><i class="ti ti-power"></i></button>
     </div>
-    <button onclick="showNewBookingModal()" style="padding:6px 12px;background:linear-gradient(135deg,var(--gold),var(--gold2));border:none;border-radius:8px;color:var(--navy);font-size:11px;font-weight:700;cursor:pointer;font-family:\'DM Sans\',sans-serif;white-space:nowrap;"><i class="ti ti-plus"></i> New Booking</button>
-    <button onclick="switchBusiness()" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(201,152,58,.3);background:rgba(201,152,58,.1);color:var(--gold2);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;">⇄ Switch</button>
-    <button onclick="doLogout()" style="padding:6px 10px;border-radius:8px;border:1px solid rgba(255,100,100,.25);background:rgba(255,100,100,.07);color:rgba(255,180,180,.7);font-size:11px;font-family:\'DM Sans\',sans-serif;cursor:pointer;font-weight:600;">⏻</button>
   </div>
 </nav>
-
 <div style="padding:20px 24px;flex:1;">
 
     <!-- FRONT DESK -->
@@ -2757,50 +2766,114 @@ select:focus, textarea:focus {
     </div>
 
     <!-- INVOICE -->
+    <!-- INVOICE -->
     <div class="section" id="section-invoice">
       <div class="grid-2">
-        <div class="panel">
-          <div class="panel-title" style="margin-bottom:16px"><i class="ti ti-file-invoice"></i> Generate Invoice</div>
-          <div class="form-group" style="margin-bottom:11px"><label>Select Booking</label>
-            <select id="inv-select" onchange="loadInvoice()"><option value="">Choose booking</option></select>
-          </div>
-          <div id="inv-info" style="display:none;background:var(--green-bg);border:1px solid var(--green-bd);border-radius:8px;padding:10px;margin-bottom:11px;font-size:12px;color:var(--green2)"></div>
+        <div class="panel" style="display:flex;flex-direction:column;gap:0;">
+          <div class="panel-title" style="margin-bottom:14px"><i class="ti ti-file-invoice"></i> Generate Invoice</div>
+          <div class="form-group" style="margin-bottom:10px;"><label>Select Booking</label><select id="inv-select" onchange="loadInvoice()"><option value="">— Choose a booking —</option></select></div>
+          <div id="inv-info" style="display:none;background:var(--green-bg);border:1px solid var(--green-bd);border-radius:7px;padding:8px 12px;margin-bottom:12px;font-size:11.5px;color:var(--green2);line-height:1.6;"></div>
 
-          <!-- Room payment status -->
-          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px 13px;margin-bottom:12px;">
-            <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px">🏨 Room Charge Status</div>
-            <div class="form-row" style="margin-bottom:0">
-              <div class="form-group" style="margin-bottom:0"><label>Discount (৳)</label><input type="number" id="inv-discount" value="0" min="0" oninput="renderInvoice()"></div>
-              <div class="form-group" style="margin-bottom:0"><label>Payment Status</label>
-                <select id="inv-pay-status" onchange="renderInvoice()"><option value="paid">✅ Paid</option><option value="unpaid">❌ Unpaid</option><option value="partial">⏳ Partial</option></select>
+          <!-- MODE TOGGLE -->
+          <div style="display:flex;gap:0;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:3px;margin-bottom:14px;">
+            <button id="invmode-room" onclick="switchInvMode('room')" style="flex:1;padding:9px 12px;border:none;border-radius:6px;background:var(--navy);color:#E8C96A;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-home-2"></i> Room Invoice</button>
+            <button id="invmode-extras" onclick="switchInvMode('extras')" style="flex:1;padding:9px 12px;border:none;border-radius:6px;background:transparent;color:var(--text3);font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-plus"></i> Extras Invoice</button>
+          </div>
+
+          <!-- ROOM PANEL -->
+          <div id="invpanel-room">
+            <div style="border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:12px;">
+              <div style="background:var(--navy);padding:9px 14px;display:flex;align-items:center;gap:7px;"><i class="ti ti-home-2" style="color:var(--gold2);font-size:14px;"></i><span style="font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;">Room Charge</span></div>
+              <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+                <input type="hidden" id="inv-pay-status" value="unpaid">
+                <input type="hidden" id="inv-discount" value="0">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Payment Status <span style="font-size:9px;color:var(--text3);font-weight:400;">(auto-calculated)</span></label>
+                  <div id="inv-pay-status-badge" style="padding:8px 12px;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;background:#fcd5d5;color:#6b0000;border:1.5px solid #c03030;">&#10060; Unpaid</div>
+                </div>
+                <!-- COLLECT PAYMENT — shown only when balance > 0 -->
+                <div id="inv-room-collect" style="display:none;border:1.5px solid #c0392b;border-radius:8px;overflow:hidden;">
+                  <div style="background:#c0392b;padding:7px 12px;display:flex;align-items:center;gap:6px;">
+                    <i class="ti ti-cash" style="color:#fff;font-size:13px;"></i>
+                    <span style="font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;">Collect Payment</span>
+                    <span id="inv-room-bal-label" style="margin-left:auto;font-size:11px;font-weight:800;color:#ffe0e0;">Due: ৳0</span>
+                  </div>
+                  <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fff8f8;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                      <div class="form-group" style="margin-bottom:0;"><label>Amount (৳)</label><input type="number" id="inv-room-pay-amt" placeholder="0" min="1" style="font-weight:700;"></div>
+                      <div class="form-group" style="margin-bottom:0;"><label>Method</label><select id="inv-room-pay-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank Transfer</option></select></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Note (optional)</label><input type="text" id="inv-room-pay-note" placeholder="e.g. final settlement"></div>
+                    <button onclick="invCollectPayment('room')" style="width:100%;padding:9px;background:#1a7040;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-check"></i> Confirm Payment</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Extra charges -->
-          <div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:11px 13px;margin-bottom:12px;">
-            <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:7px">➕ Extra Charges</div>
-            <div id="inv-extras"></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:6px">
-              <button class="btn sm" onclick="addExtra()"><i class="ti ti-plus"></i> Add Charge</button>
-              <div class="form-group" style="margin-bottom:0;min-width:140px"><label style="font-size:10px">Extras Payment</label>
-                <select id="inv-extras-status" onchange="renderInvoice()"><option value="unpaid">❌ Unpaid</option><option value="paid">✅ Paid</option><option value="partial">⏳ Partial</option></select>
+          <!-- EXTRAS PANEL -->
+          <div id="invpanel-extras" style="display:none;">
+            <div style="border:1px solid var(--border);border-radius:9px;overflow:hidden;margin-bottom:12px;">
+              <div style="background:linear-gradient(135deg,#5a3000,#7a4500);padding:9px 14px;display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:7px;"><i class="ti ti-plus" style="color:#f5d99a;font-size:14px;"></i><span style="font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;">Extra Charges</span></div>
+                <button onclick="addExtra()" style="padding:3px 10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);border-radius:6px;color:#fff;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;"><i class="ti ti-plus"></i> Add Item</button>
+              </div>
+              <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
+                <div id="inv-extras"></div>
+                <input type="hidden" id="inv-extras-status" value="unpaid">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label>Payment Status <span style="font-size:9px;color:var(--text3);font-weight:400;">(auto-calculated)</span></label>
+                  <div id="inv-extras-status-badge" style="padding:8px 12px;border-radius:7px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:7px;background:#fcd5d5;color:#6b0000;border:1.5px solid #c03030;">&#10060; Unpaid</div>
+                </div>
+                <!-- COLLECT PAYMENT — shown only when extras balance > 0 -->
+                <div id="inv-extras-collect" style="display:none;border:1.5px solid #c0392b;border-radius:8px;overflow:hidden;">
+                  <div style="background:#c0392b;padding:7px 12px;display:flex;align-items:center;gap:6px;">
+                    <i class="ti ti-cash" style="color:#fff;font-size:13px;"></i>
+                    <span style="font-size:11px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.8px;">Collect Payment</span>
+                    <span id="inv-extras-bal-label" style="margin-left:auto;font-size:11px;font-weight:800;color:#ffe0e0;">Due: ৳0</span>
+                  </div>
+                  <div style="padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#fff8f8;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+                      <div class="form-group" style="margin-bottom:0;"><label>Amount (৳)</label><input type="number" id="inv-extras-pay-amt" placeholder="0" min="1" style="font-weight:700;"></div>
+                      <div class="form-group" style="margin-bottom:0;"><label>Method</label><select id="inv-extras-pay-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank Transfer</option></select></div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Note (optional)</label><input type="text" id="inv-extras-pay-note" placeholder="e.g. game zone settled"></div>
+                    <button onclick="invCollectPayment('extras')" style="width:100%;padding:9px;background:#1a7040;color:#fff;border:none;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;"><i class="ti ti-check"></i> Confirm Payment</button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
-            <button class="btn gold" onclick="renderInvoice()"><i class="ti ti-eye"></i> Preview</button>
-            <button class="btn primary" onclick="printAndSaveInvoice()" style="background:var(--navy);color:#fff;"><i class="ti ti-printer"></i> Print &amp; Save</button>
-            <button class="btn" onclick="saveInvoiceChanges()" style="background:#1a7040;color:#fff;border-color:#1a7040;font-weight:700;"><i class="ti ti-device-floppy"></i> Save</button>
+          <!-- SUMMARY -->
+          <div id="inv-pay-summary" style="display:none;border-radius:10px;overflow:hidden;margin-bottom:12px;border:1.5px solid var(--gold);">
+            <div style="background:var(--navy);padding:8px 14px;display:flex;align-items:center;gap:6px;"><i class="ti ti-receipt" style="color:#E8C96A;font-size:13px;"></i><span style="font-size:10px;font-weight:700;color:#E8C96A;text-transform:uppercase;letter-spacing:1px;" id="inv-summary-title">Summary</span></div>
+            <div id="inv-pay-summary-rows" style="background:var(--bg2);padding:11px 14px;"></div>
           </div>
-          <div style="margin-top:8px">
-            <button class="btn sm" onclick="printExtrasInvoice()" style="width:100%;background:rgba(201,152,58,.12);border:1px solid var(--gold);color:var(--gold2);font-weight:700;"><i class="ti ti-receipt-2"></i> Print Extras-Only Invoice</button>
+
+          <!-- ACTIONS -->
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;">
+            <button class="btn gold" onclick="syncInvoice()" style="justify-content:center;"><i class="ti ti-eye"></i> Preview</button>
+            <button class="btn" onclick="saveInvoiceChanges()" style="background:#1a7040;color:#fff;border-color:#1a7040;font-weight:700;justify-content:center;"><i class="ti ti-device-floppy"></i> Save</button>
           </div>
+
+          <!-- PRINT -->
+          <div style="border:1px solid var(--border);border-radius:9px;overflow:hidden;">
+            <div style="background:var(--bg3);padding:7px 12px;font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;display:flex;align-items:center;gap:5px;"><i class="ti ti-printer" style="font-size:12px;"></i> Print Invoice</div>
+            <div style="padding:8px 10px;display:flex;flex-direction:column;gap:6px;">
+              <button onclick="printAndSaveInvoice()" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:7px;background:var(--bg2);cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;text-align:left;">
+                <div style="width:30px;height:30px;background:rgba(10,22,40,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-home-2" style="color:var(--navy);font-size:14px;"></i></div>
+                <div><div style="font-size:12px;font-weight:700;color:var(--text);">Room Invoice</div><div style="font-size:10px;color:var(--text3);">Room charge + payment status</div></div>
+              </button>
+              <button onclick="printExtrasInvoice()" style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--border);border-radius:7px;background:var(--bg2);cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;text-align:left;">
+                <div style="width:30px;height:30px;background:rgba(201,168,76,.1);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="ti ti-receipt" style="color:var(--gold2);font-size:14px;"></i></div>
+                <div><div style="font-size:12px;font-weight:700;color:var(--text);">Extras Invoice</div><div style="font-size:10px;color:var(--text3);">Only extras, no room</div></div>
+              </button>
+            </div>
+          </div>
+
         </div>
-        <div id="hotel-print-area" style="flex:1;">
-          <div id="inv-output"></div>
-        </div>
+        <div id="hotel-print-area" style="flex:1;"><div id="inv-output"></div></div>
       </div>
     </div>
 
@@ -2860,44 +2933,43 @@ select:focus, textarea:focus {
     </div>
 
     <!-- SETTINGS -->
+    <!-- SETTINGS / ADMIN -->
     <div class="section" id="section-settings">
-      <div class="grid-2">
-        <div>
-          <div class="panel">
-            <div class="panel-header">
-              <div class="panel-title"><i class="ti ti-building"></i> Rooms</div>
-              <button class="btn sm primary" onclick="openAddRoom()"><i class="ti ti-plus"></i> Add Room</button>
-            </div>
-            <div class="room-grid" id="settings-rooms"></div>
-          </div>
-        </div>
-        <div>
-          <div class="setting-card">
-            <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--navy2);display:flex;align-items:center;gap:8px"><i class="ti ti-download" style="color:var(--gold)"></i> Download Backup</div>
-            <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.6">Save all your data. Do this every night before closing.</div>
-            <button class="btn primary" onclick="backupData()"><i class="ti ti-download"></i> Download Backup</button>
-          </div>
-          <div class="setting-card">
-            <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--green2);display:flex;align-items:center;gap:8px"><i class="ti ti-upload" style="color:var(--green2)"></i> Restore from Backup</div>
-            <div style="font-size:12px;color:var(--text3);margin-bottom:11px">Load a backup file to restore all data.</div>
-            <div style="display:flex;gap:8px;align-items:center">
-              <input type="file" id="restore-file" accept=".json" style="flex:1">
-              <button class="btn success" onclick="restoreData()"><i class="ti ti-upload"></i> Restore</button>
-            </div>
-            <div id="restore-msg" style="font-size:12px;margin-top:7px"></div>
-          </div>
-          <div class="setting-card">
-            <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--gold);display:flex;align-items:center;gap:8px"><i class="ti ti-file-spreadsheet" style="color:var(--gold)"></i> Export CSV</div>
-            <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Export all bookings as a spreadsheet for your accountant.</div>
-            <button class="btn gold" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Export Bookings CSV</button>
-          </div>
-          <div class="setting-card">
-            <div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--red2);display:flex;align-items:center;gap:8px"><i class="ti ti-trash" style="color:var(--red2)"></i> Clear All Data</div>
-            <div style="font-size:12px;color:var(--text3);margin-bottom:12px">Permanently delete everything. Download backup first!</div>
-            <button class="btn danger" onclick="clearAll()"><i class="ti ti-trash"></i> Clear All Data</button>
-          </div>
-        </div>
+
+      <div style="display:flex;gap:3px;margin-bottom:16px;background:var(--bg3);border-radius:10px;padding:4px;border:1px solid var(--border);">
+        <button id="hAdminTab-finance" onclick="switchHotelAdminTab('finance')" style="flex:1;padding:8px 10px;border-radius:7px;border:none;font-size:11px;font-weight:700;cursor:pointer;background:var(--navy);color:#E8C96A;font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;"><i class="ti ti-chart-bar"></i> Finance</button>
+        <button id="hAdminTab-rooms" onclick="switchHotelAdminTab('rooms')" style="flex:1;padding:8px 10px;border-radius:7px;border:none;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--text3);font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;"><i class="ti ti-building"></i> Rooms</button>
+        <button id="hAdminTab-staff" onclick="switchHotelAdminTab('staff')" style="flex:1;padding:8px 10px;border-radius:7px;border:none;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--text3);font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;"><i class="ti ti-users"></i> Staff</button>
+        <button id="hAdminTab-data" onclick="switchHotelAdminTab('data')" style="flex:1;padding:8px 10px;border-radius:7px;border:none;font-size:11px;font-weight:600;cursor:pointer;background:transparent;color:var(--text3);font-family:'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;gap:5px;"><i class="ti ti-database"></i> Data</button>
       </div>
+
+      <div id="hAdminPanel-finance">
+        <div id="h-admin-stats" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;"></div>
+        <div class="grid-2">
+          <div class="panel"><div class="panel-header"><div class="panel-title"><i class="ti ti-chart-bar"></i> Revenue by Month</div></div><div id="h-admin-rev-chart" style="font-size:12px;color:var(--text3);min-height:60px;"></div></div>
+          <div class="panel"><div class="panel-header"><div class="panel-title"><i class="ti ti-trending-up"></i> P&amp;L Summary</div></div><div id="h-admin-pnl" style="font-size:12px;"></div></div>
+        </div>
+        <div class="panel" style="margin-top:12px;"><div class="panel-header"><div class="panel-title"><i class="ti ti-list"></i> Revenue Entries</div><button class="btn sm gold" onclick="openAddRevenue()"><i class="ti ti-plus"></i> Add Entry</button></div><div id="h-admin-rev-list" style="font-size:12px;"></div></div>
+      </div>
+
+      <div id="hAdminPanel-rooms" style="display:none;">
+        <div class="panel"><div class="panel-header"><div class="panel-title"><i class="ti ti-building"></i> Manage Rooms</div><button class="btn sm primary" onclick="openAddRoom()"><i class="ti ti-plus"></i> Add Room</button></div><div class="room-grid" id="settings-rooms"></div></div>
+      </div>
+
+      <div id="hAdminPanel-staff" style="display:none;">
+        <div class="panel"><div class="panel-header"><div class="panel-title"><i class="ti ti-key"></i> Staff Management</div></div><div id="h-staff-pw-grid" style="display:grid;gap:10px;"></div></div>
+      </div>
+
+      <div id="hAdminPanel-data" style="display:none;">
+        <div class="grid-2"><div>
+          <div class="setting-card"><div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--navy2);display:flex;align-items:center;gap:8px"><i class="ti ti-download" style="color:var(--gold)"></i> Download Backup</div><div style="font-size:12px;color:var(--text3);margin-bottom:12px">Save all hotel data every night.</div><button class="btn primary" onclick="backupData()"><i class="ti ti-download"></i> Download Backup</button></div>
+          <div class="setting-card"><div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--green2);display:flex;align-items:center;gap:8px"><i class="ti ti-upload" style="color:var(--green2)"></i> Restore from Backup</div><div style="font-size:12px;color:var(--text3);margin-bottom:11px">Load a backup file.</div><div style="display:flex;gap:8px;align-items:center"><input type="file" id="restore-file" accept=".json" style="flex:1"><button class="btn success" onclick="restoreData()"><i class="ti ti-upload"></i> Restore</button></div><div id="restore-msg" style="font-size:12px;margin-top:7px"></div></div>
+        </div><div>
+          <div class="setting-card"><div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--gold);display:flex;align-items:center;gap:8px"><i class="ti ti-file-spreadsheet" style="color:var(--gold)"></i> Export CSV</div><div style="font-size:12px;color:var(--text3);margin-bottom:12px">Export all bookings.</div><button class="btn gold" onclick="exportCSV()"><i class="ti ti-file-spreadsheet"></i> Export CSV</button></div>
+          <div class="setting-card" id="h-danger-zone"><div style="font-size:14px;font-weight:700;margin-bottom:4px;color:var(--red2);display:flex;align-items:center;gap:8px"><i class="ti ti-trash" style="color:var(--red2)"></i> Danger Zone</div><div style="font-size:12px;color:var(--text3);margin-bottom:12px">Delete all hotel data.</div><button class="btn danger" onclick="hotelClearAll()"><i class="ti ti-trash"></i> Clear All Data</button></div>
+        </div></div>
+      </div>
+
     </div>
 
   </div>
@@ -2924,7 +2996,20 @@ var curRole='', curBusiness='', curUser='';
 var USERS={admin:{pass:'amelia2024',role:'admin'},staff:{pass:'staff123',role:'staff'},staff2:{pass:'staff456',role:'staff'}};
 var BASE_USERS={admin:{pass:'amelia2024',role:'admin'},staff:{pass:'staff123',role:'staff'},staff2:{pass:'staff456',role:'staff'}};
 
-/* loadPersistedUsers defined below */
+function loadPersistedUsers(){
+  try{
+    Object.keys(USERS).forEach(function(k){delete USERS[k];});
+    Object.keys(BASE_USERS).forEach(function(u){USERS[u]=Object.assign({},BASE_USERS[u]);});
+    Object.keys(USERS).forEach(function(u){var s=localStorage.getItem('a_pass_'+u);if(s)USERS[u].pass=s;});
+    var renames=JSON.parse(localStorage.getItem('a_renames')||'{}');
+    Object.keys(renames).forEach(function(oldName){
+      var newName=renames[oldName];if(!newName||oldName===newName)return;
+      var entry=USERS[oldName]||Object.assign({},BASE_USERS[oldName]);if(!entry)return;
+      USERS[newName]=Object.assign({},entry);delete USERS[oldName];
+      var sn=localStorage.getItem('a_pass_'+newName);if(sn)USERS[newName].pass=sn;
+    });
+  }catch(e){}
+}
 
 function G(id){return document.getElementById(id);}
 
@@ -5963,7 +6048,13 @@ function openRoomDetail(num){
     '<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveRoomEdit(\''+r.number+'\')">Save</button></div>';
   showModal(h);
 }
-/* saveRoomEdit: see new version below */
+function saveRoomEdit(num){
+  var r=rooms.find(function(x){return x.number===num;});if(!r)return;
+  r.status=document.getElementById('rm-st').value;
+  r.rate=parseInt(document.getElementById('rm-rate').value)||r.rate;
+  r.notes=document.getElementById('rm-notes').value;
+  save();closeModal();renderFrontDesk();notify('Room '+num+' updated','success');
+}
 
 // ── NEW BOOKING ──
 function showNewBookingModal(){
@@ -6181,9 +6272,24 @@ function viewBookingDetail(id){
   h+='</div></div>';
   if(b.idFront)h+='<div style="display:flex;gap:7px;margin-bottom:10px"><div><div style="font-size:10px;color:var(--text3);margin-bottom:3px">ID FRONT</div><img src="'+b.idFront+'" style="height:60px;border-radius:6px;border:1px solid var(--border)"></div>'+(b.idBack?'<div><div style="font-size:10px;color:var(--text3);margin-bottom:3px">ID BACK</div><img src="'+b.idBack+'" style="height:60px;border-radius:6px;border:1px solid var(--border)"></div>':'')+'</div>';
   if(b.notes)h+='<div style="background:var(--bg3);border-radius:7px;padding:9px;font-size:13px;color:var(--text2);margin-bottom:7px">'+b.notes+'</div>';
+  /* Payment history */
+  if(b.paymentHistory&&b.paymentHistory.length){
+    h+='<div style="margin-bottom:10px;"><div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Payment History</div>';
+    b.paymentHistory.forEach(function(p){
+      h+='<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:var(--green-bg);border:1px solid var(--green-bd);border-radius:6px;margin-bottom:4px;font-size:12px;">';
+      h+='<div><span style="color:var(--green2);font-weight:700;">\u2714 '+money(p.amount)+'</span>';
+      h+='<span style="color:var(--text3);margin-left:8px;">'+(p.method||'')+'</span>';
+      if(p.note)h+='<span style="color:var(--text3);margin-left:6px;">\u2014 '+p.note+'</span>';
+      h+='</div><div style="color:var(--text3);font-size:11px;">'+p.date+(p.by?' \u00b7 '+p.by:'')+'</div></div>';
+    });
+    h+='</div>';
+  }
+  var _balDue=Math.max(0,(b.invoiceTotal!=null?b.invoiceTotal:b.amount)-(b.advance||0));
   h+='<div class="modal-actions"><button class="btn" onclick="closeModal()">Close</button>';
   if(b.status==='pending-payment')h+='<button class="btn amber-btn" onclick="confirmPayment('+b.id+')"><i class="ti ti-check"></i> Verify Payment</button>';
   if(b.status==='confirmed')h+='<button class="btn primary" onclick="doCheckIn('+b.id+');closeModal()"><i class="ti ti-login"></i> Check In</button>';
+  if(b.status==='checked-in'&&_balDue>0)h+='<button class="btn success" onclick="closeModal();recordPayment('+b.id+')"><i class="ti ti-cash"></i> Record Payment</button>';
+  if(b.status==='checked-in')h+='<button class="btn" onclick="extendStay('+b.id+')" style="background:rgba(180,100,0,.1);border:1px solid rgba(180,100,0,.3);color:#b06000;font-weight:700;"><i class="ti ti-calendar-plus"></i> Extend Stay</button>';
   if(b.status==='checked-in')h+='<button class="btn gold" onclick="doCheckOut('+b.id+');closeModal()"><i class="ti ti-logout"></i> Check Out</button>';
   h+='<button class="btn success" onclick="closeModal();h_switchTab(\'invoice\');setTimeout(function(){document.getElementById(\'inv-select\').value=\''+b.id+'\';loadInvoice();},150)"><i class="ti ti-file-invoice"></i> Invoice</button>';
   h+='</div>';
@@ -6478,9 +6584,7 @@ function loadInvoice(){
   var bookingDisc=b.discAmt||0;
   var discToShow=(savedDisc!==undefined&&savedDisc!==null)?savedDisc:bookingDisc;
   if(document.getElementById('inv-discount'))document.getElementById('inv-discount').value=discToShow;
-  /* Restore payment statuses */
-  var ps=document.getElementById('inv-pay-status');if(ps)ps.value=b.payStatus||'unpaid';
-  var es=document.getElementById('inv-extras-status');if(es)es.value=b.extrasPayStatus||'unpaid';
+  /* Payment statuses are now auto-computed in renderInvoice() from advance vs totals */
   renderExtras();renderInvoice();
 }
 function addExtra(){invExtras.push({desc:'',qty:1,rate:0});renderExtras();}
@@ -6500,13 +6604,32 @@ function renderInvoice(){
   if(!id){document.getElementById('inv-output').innerHTML='';return;}
   var b=bookings.find(function(x){return x.id===id;});if(!b)return;
   var addDisc=parseFloat(document.getElementById('inv-discount').value)||0;
-  var roomStatus=document.getElementById('inv-pay-status').value;
-  var extrasStatus=(document.getElementById('inv-extras-status')||{}).value||'unpaid';
   var extras=invExtras.filter(function(c){return c.desc&&c.rate>0;});
   var extrasTotal=extras.reduce(function(s,c){return s+c.qty*c.rate;},0);
   var base=b.baseAmount||b.amount;
   var roomTotal=Math.max(0,base-addDisc);
   var grandTotal=roomTotal+extrasTotal;
+  var advance=b.advance||0;
+  var extrasAdvance=b.extrasAdvance||0;
+  /* Auto-compute room payment status from b.advance vs grandTotal */
+  var roomStatus=advance>=grandTotal&&grandTotal>0?'paid':advance>0&&advance<grandTotal?'partial':'unpaid';
+  /* Auto-compute extras payment status from its OWN extrasAdvance — independent of room */
+  var extrasStatus=extras.length===0?'unpaid':extrasAdvance>=extrasTotal&&extrasTotal>0?'paid':extrasAdvance>0&&extrasAdvance<extrasTotal?'partial':'unpaid';
+  /* Update hidden inputs */
+  var _rps=document.getElementById('inv-pay-status');if(_rps)_rps.value=roomStatus;
+  var _eps=document.getElementById('inv-extras-status');if(_eps)_eps.value=extrasStatus;
+  /* Update visible badges */
+  var _badgeMap={paid:{bg:'#d4f5e2',color:'#074d22',border:'#2e8b57',icon:'&#9989;',text:'Fully Paid'},partial:{bg:'#fef0b0',color:'#5a3800',border:'#c8960a',icon:'&#9203;',text:'Partial — Balance Due'},unpaid:{bg:'#fcd5d5',color:'#6b0000',border:'#c03030',icon:'&#10060;',text:'Unpaid'}};
+  function _applyBadge(id,status){var el=document.getElementById(id);if(!el)return;var m=_badgeMap[status]||_badgeMap.unpaid;el.style.background=m.bg;el.style.color=m.color;el.style.borderColor=m.border;el.innerHTML=m.icon+' '+m.text;}
+  _applyBadge('inv-pay-status-badge',roomStatus);
+  _applyBadge('inv-extras-status-badge',extrasStatus);
+  /* Show/hide collect-payment panels */
+  var roomBalanceDue=Math.max(0,grandTotal-advance);
+  var extrasBalanceDue=Math.max(0,extrasTotal-extrasAdvance);
+  var rcEl=document.getElementById('inv-room-collect');
+  if(rcEl){rcEl.style.display=roomBalanceDue>0?'block':'none';var rbl=document.getElementById('inv-room-bal-label');if(rbl)rbl.textContent='Due: '+money(roomBalanceDue);}
+  var ecEl=document.getElementById('inv-extras-collect');
+  if(ecEl){ecEl.style.display=(extras.length>0&&extrasBalanceDue>0)?'block':'none';var ebl=document.getElementById('inv-extras-bal-label');if(ebl)ebl.textContent='Due: '+money(extrasBalanceDue);}
   var invNum='GA-'+String(b.id).padStart(4,'0');
   var MONO='';
 
@@ -6610,7 +6733,6 @@ function renderInvoice(){
     '</div>';
 
   /* TOTALS + PAYMENT STATUS */
-  var advance=b.advance||0;
   var balanceDue=Math.max(0,grandTotal-advance);
 
   var totals=
@@ -6729,8 +6851,9 @@ function printExtrasInvoice(){
   var b=bookings.find(function(x){return x.id===id;});if(!b)return;
   var extras=invExtras.filter(function(c){return c.desc&&c.rate>0;});
   if(!extras.length){notify('No extra charges added yet.','error');return;}
-  var extrasStatus=(document.getElementById('inv-extras-status')||{}).value||'unpaid';
   var extrasTotal=extras.reduce(function(s,c){return s+c.qty*c.rate;},0);
+  var extrasAdvance=b.extrasAdvance||0;
+  var extrasStatus=extrasAdvance>=extrasTotal&&extrasTotal>0?'paid':extrasAdvance>0?'partial':'unpaid';
   var invNum='GA-'+String(b.id).padStart(4,'0')+'-EXT';
 
   function ico(path,col){col=col||'#888';return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0">'+path+'</svg>';}
@@ -6864,16 +6987,81 @@ function saveInvoiceChanges(silent){
   if(!silent)notify('Invoice saved — GA-'+String(id).padStart(4,'0'),'success');
 }
 
+function invCollectPayment(type){
+  var id=parseInt(document.getElementById('inv-select').value);
+  if(!id){notify('Select a booking first.','error');return;}
+  var idx=bookings.findIndex(function(b){return b.id===id;});if(idx<0)return;
+  var b=bookings[idx];
+  var amtEl=document.getElementById(type==='room'?'inv-room-pay-amt':'inv-extras-pay-amt');
+  var methodEl=document.getElementById(type==='room'?'inv-room-pay-method':'inv-extras-pay-method');
+  var noteEl=document.getElementById(type==='room'?'inv-room-pay-note':'inv-extras-pay-note');
+  var amt=parseFloat(amtEl.value)||0;
+  if(amt<=0){notify('Enter a valid amount.','error');return;}
+  /* Compute current balances */
+  var disc=parseFloat((document.getElementById('inv-discount')||{}).value)||0;
+  var base=b.baseAmount||b.amount;
+  var roomTotal=Math.max(0,base-disc);
+  var extras=invExtras.filter(function(c){return c.desc&&c.rate>0;});
+  var extrasTotal=extras.reduce(function(s,c){return s+c.qty*c.rate;},0);
+  var grandTotal=roomTotal+extrasTotal;
+  var method=methodEl.value;
+  var note=noteEl.value;
+  if(!b.paymentHistory)b.paymentHistory=[];
+  var newBal,settled;
+  if(type==='extras'){
+    /* Extras tracked independently via b.extrasAdvance */
+    var extrasBal=Math.max(0,extrasTotal-(b.extrasAdvance||0));
+    if(amt>extrasBal+0.01){notify('Amount exceeds extras balance due ('+money(extrasBal)+').','error');return;}
+    b.paymentHistory.push({date:todayStr(),amount:amt,method:method,note:'[Extras] '+(note||''),by:curUser});
+    b.extrasAdvance=(b.extrasAdvance||0)+amt;
+    newBal=Math.max(0,extrasTotal-b.extrasAdvance);
+    b.extrasPayStatus=newBal<=0?'paid':b.extrasAdvance>0?'partial':'unpaid';
+    settled=newBal<=0;
+    var rid2=revenues.length?Math.max.apply(null,revenues.map(function(r){return r.id;}))+1:1;
+    revenues.push({id:rid2,source:'Room Rent',amount:amt,date:todayStr(),note:b.guest+' Rm '+b.room+' (Extras) payment ('+method+')'+(note?' - '+note:'')});
+  } else {
+    /* Room — uses b.advance as before */
+    var roomBal=Math.max(0,grandTotal-(b.advance||0));
+    if(amt>roomBal+0.01){notify('Amount exceeds balance due ('+money(roomBal)+').','error');return;}
+    b.paymentHistory.push({date:todayStr(),amount:amt,method:method,note:note||'',by:curUser});
+    b.advance=(b.advance||0)+amt;
+    newBal=Math.max(0,grandTotal-b.advance);
+    b.payStatus=newBal<=0?'paid':b.advance>0?'partial':'unpaid';
+    settled=newBal<=0;
+    var rid1=revenues.length?Math.max.apply(null,revenues.map(function(r){return r.id;}))+1:1;
+    revenues.push({id:rid1,source:'Room Rent',amount:amt,date:todayStr(),note:b.guest+' Rm '+b.room+' payment ('+method+')'+(note?' - '+note:'')});
+  }
+  /* Save invoice extras & discount */
+  bookings[idx].invoiceExtras=extras;
+  bookings[idx].invoiceDiscount=disc;
+  bookings[idx].invoiceTotal=grandTotal;
+  save();
+  amtEl.value='';noteEl.value='';
+  notify('\u2714 Payment '+money(amt)+' recorded'+(settled?' \u2014 Settled!':''),'success');
+  renderInvoice();renderFrontDesk();renderBookings();
+}
+
 function renderSettingsRooms(){
-  document.getElementById('settings-rooms').innerHTML=rooms.map(function(r){
-    return '<div class="room-card '+r.status+'" onclick="openRoomDetail(\''+r.number+'\')">'+
-      '<div class="room-number">'+r.number+'</div>'+
-      '<div class="room-type-lbl">'+r.type+'</div>'+
-      '<div class="room-rate-lbl">'+money(r.rate)+'/n</div>'+
-      '<div class="room-status">'+r.status.replace('-',' ')+'</div>'+
-      (r.notes?'<div style="font-size:9px;color:var(--text3);margin-top:3px">'+r.notes+'</div>':'')+
-    '</div>';
-  }).join('');
+  var el=document.getElementById('settings-rooms');if(!el)return;
+  if(!rooms.length){el.innerHTML='<div style="text-align:center;padding:32px;color:var(--text3);grid-column:1/-1;"><i class="ti ti-building-off" style="font-size:32px;display:block;margin-bottom:8px;"></i>No rooms yet. Click Add Room.</div>';return;}
+  var html='';
+  rooms.forEach(function(r){
+    html+='<div class="room-card '+r.status+'" style="position:relative;">';
+    html+='<div onclick="openRoomDetail('+JSON.stringify(r.number)+')" style="cursor:pointer;">';
+    html+='<div class="room-number">'+r.number+'</div>';
+    html+='<div class="room-type-lbl">'+r.type+'</div>';
+    html+='<div class="room-rate-lbl">'+money(r.rate)+'/n</div>';
+    html+='<div class="room-status">'+r.status.replace(/-/g,' ')+'</div>';
+    if(r.floor)html+='<div style="font-size:9px;color:var(--text3);margin-top:2px;">Floor '+r.floor+'</div>';
+    if(r.notes)html+='<div style="font-size:9px;color:var(--text3);margin-top:2px;">'+r.notes+'</div>';
+    html+='</div>';
+    html+='<div style="display:flex;gap:4px;margin-top:6px;">';
+    html+='<button class="btn sm" onclick="event.stopPropagation();editRoom('+r.id+')" style="flex:1;justify-content:center;font-size:10px;padding:3px 0;"><i class="ti ti-edit"></i> Edit</button>';
+    html+='<button class="btn sm danger" onclick="event.stopPropagation();deleteRoom('+r.id+')" style="padding:3px 7px;"><i class="ti ti-trash"></i></button>';
+    html+='</div>';
+    html+='</div>';
+  });
+  el.innerHTML=html;
 }
 function openAddRoom(){
   showModal('<div class="modal-header"><div><div class="modal-title">Add New Room</div></div><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>'+
@@ -7585,33 +7773,6 @@ var BD_FESTIVALS = [
   {name:'World Tourism Day', icon:'\u2708\ufe0f', date:'2026-09-27', color:'var(--blue2)'}
 ];
 
-function waCampaignStart(contacts,message){
-  window._waC={contacts:contacts,message:message,idx:0,sent:[]};waCampaignSendNext();
-}
-function waCampaignSendNext(){
-  var d=window._waC;if(!d)return;
-  var total=d.contacts.length;
-  if(d.idx>=total){waCampaignFinish();return;}
-  var ct=d.contacts[d.idx];
-  var num=(ct.phone||'').replace(/[^0-9]/g,'');
-  var msg=d.message.replace('{name}',ct.name||ct.guest||'Guest');
-  var h='<div style="padding:14px;"><div style="font-size:11px;color:var(--text3);margin-bottom:8px;">'+(d.idx+1)+' of '+total+'</div>';
-  h+='<div style="font-weight:700;font-size:15px;margin-bottom:4px;">'+(ct.name||ct.guest||'Guest')+'</div>';
-  h+='<div style="font-size:12px;color:var(--text3);margin-bottom:14px;">'+num+'</div>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
-  if(num)h+='<a href="https://wa.me/'+num+'?text='+encodeURIComponent(msg)+'" target="_blank" onclick="waCampaignMarkSent('+d.idx+')" style="text-decoration:none"><button class="btn" style="background:#25d366;border-color:#25d366;color:#fff"><i class="ti ti-brand-whatsapp"></i> Send</button></a>';
-  h+='<button class="btn" onclick="waCampaignMarkSent('+d.idx+');closeModal();waCampaignSendNext()">Next</button>';
-  h+='<button class="btn" onclick="closeModal()">Stop</button></div></div>';
-  showModal(h);
-}
-function waCampaignMarkSent(idx){var d=window._waC;if(d&&d.sent.indexOf(idx)<0)d.sent.push(idx);if(d)d.idx=idx+1;}
-function waCampaignFinish(){
-  var d=window._waC;
-  closeModal();
-  notify('\u2714 Campaign done \u2014 '+(d?d.sent.length:0)+'/'+(d?d.contacts.length:0)+' sent','success');
-  window._waC=null;
-}
-
 function renderMarketing(){
   renderMktSummary();
   renderRFM();
@@ -7952,10 +8113,357 @@ function hotelAppInit(){
   try{h_switchTab('frontdesk');}catch(e){console.error('Hotel init error:',e);}
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   SESSION FUNCTIONS — Added for full functionality
+   ═══════════════════════════════════════════════════════════ */
+
 /* Keyboard: Escape closes modal */
-(function(){document.addEventListener('keydown',function(e){
-  if(e.key==='Escape')try{closeModal();}catch(er){}
-});})();
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){try{closeModal();}catch(er){}}});
+
+/* RECORD PAYMENT */
+function recordPayment(id){
+  var b=bookings.find(function(x){return x.id===id;});if(!b)return;
+  var total=(b.invoiceTotal!=null?b.invoiceTotal:b.amount);
+  var paid=b.advance||0;
+  var bal=Math.max(0,total-paid);
+  var h='<div class="modal-header"><div><div class="modal-title"><i class="ti ti-cash"></i> Record Payment</div><div class="modal-sub">'+b.guest+' \u00b7 Rm '+b.room+'</div></div><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>';
+  h+='<div style="background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;">';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Total</div><div style="font-size:15px;font-weight:700;color:var(--text);">'+money(total)+'</div></div>';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Paid</div><div style="font-size:15px;font-weight:700;color:var(--green2);">'+money(paid)+'</div></div>';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Due</div><div style="font-size:15px;font-weight:700;color:var(--red);">'+money(bal)+'</div></div></div>';
+  h+='<div class="form-group"><label>Amount Received</label><input type="number" id="rp-amount" placeholder="Enter amount" min="1" style="font-size:16px;font-weight:700;text-align:center;"></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Method</label><select id="rp-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Card</option><option>Bank Transfer</option></select></div>';
+  h+='<div class="form-group"><label>Note</label><input type="text" id="rp-note" placeholder="Optional"></div></div>';
+  h+='<div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn success" onclick="confirmRecordPayment('+id+','+bal+')"><i class="ti ti-check"></i> Confirm</button></div>';
+  showModal(h);
+  setTimeout(function(){var el=document.getElementById('rp-amount');if(el)el.focus();},200);
+}
+function confirmRecordPayment(id,bal){
+  var amt=parseFloat(document.getElementById('rp-amount').value)||0;
+  if(amt<=0){notify('Enter amount.','error');return;}
+  if(amt>bal+0.01){notify('Amount exceeds balance ('+money(bal)+').','error');return;}
+  var method=document.getElementById('rp-method').value;
+  var note=document.getElementById('rp-note').value;
+  var idx=bookings.findIndex(function(b){return b.id===id;});if(idx<0)return;
+  var b=bookings[idx];
+  if(!b.paymentHistory)b.paymentHistory=[];
+  b.paymentHistory.push({date:todayStr(),amount:amt,method:method,note:note,by:curUser});
+  b.advance=(b.advance||0)+amt;
+  var total=(b.invoiceTotal!=null?b.invoiceTotal:b.amount);
+  var newBal=Math.max(0,total-b.advance);
+  b.payStatus=newBal<=0?'paid':'partial';
+  var rid=revenues.length?Math.max.apply(null,revenues.map(function(r){return r.id;}))+1:1;
+  revenues.push({id:rid,source:'Room Rent',amount:amt,date:todayStr(),note:b.guest+' Rm '+b.room+' payment ('+method+')'+(note?' - '+note:'')});
+  save();closeModal();
+  notify('\u2714 Payment '+money(amt)+' recorded'+(newBal<=0?' \u2014 Settled!':''),'success');
+  renderFrontDesk();renderBookings();
+}
+
+/* EXTEND STAY */
+function extendStay(id){
+  var b=bookings.find(function(x){return x.id===id;});if(!b)return;
+  var rate=b.baseAmount?Math.round(b.baseAmount/b.nights):b.amount;
+  window._extRate=rate;window._extCurCheckout=b.checkout;
+  window._extNights=b.nights;window._extBaseAmount=b.baseAmount||b.amount;
+  var roomOpts=rooms.map(function(r){
+    var taken=bookings.some(function(bk){return bk.id!==id&&bk.room===r.number&&bk.status!=='checked-out'&&bk.status!=='cancelled';});
+    var sel=r.number===b.room?'selected':'';
+    return '<option value="'+r.number+'" data-rate="'+r.rate+'" '+sel+(taken?' disabled':'')+'>Room '+r.number+(r.type?' \u2014 '+r.type:'')+(r.rate?' ('+money(r.rate)+'/n)':'')+(taken?' [Occupied]':'')+'</option>';
+  }).join('');
+  var h='<div class="modal-header"><div><div class="modal-title"><i class="ti ti-calendar-plus"></i> Extend Stay</div><div class="modal-sub">'+b.guest+' \u00b7 Room '+b.room+' \u00b7 Checkout: <strong>'+formatDate(b.checkout)+'</strong></div></div><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>';
+  h+='<div style="background:var(--bg3);border-radius:9px;padding:11px;margin-bottom:14px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;border:1px solid var(--border);">';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Checkout</div><div style="font-weight:700;font-size:12px;">'+formatDate(b.checkout)+'</div></div>';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Nights</div><div style="font-weight:700;font-size:12px;">'+b.nights+'</div></div>';
+  h+='<div><div style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;">Rate/n</div><div style="font-weight:700;font-size:12px;color:var(--gold);">'+money(rate)+'</div></div></div>';
+  h+='<div class="form-row"><div class="form-group"><label>New Checkout</label><input type="date" id="ext-checkout" min="'+b.checkout+'" oninput="calcExtension()"></div>';
+  h+='<div class="form-group"><label>Room</label><select id="ext-room" onchange="calcExtension()">'+roomOpts+'</select></div></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Rate Override</label><input type="number" id="ext-rate-override" placeholder="Leave blank for same" min="0" oninput="calcExtension()"></div>';
+  h+='<div class="form-group"><label>Discount</label><input type="number" id="ext-discount" placeholder="0" min="0" oninput="calcExtension()"></div></div>';
+  h+='<div id="ext-preview" style="display:none;border:1.5px solid var(--gold);border-radius:9px;padding:11px;margin-bottom:12px;background:rgba(201,168,76,.04);"><div style="font-size:10px;font-weight:700;color:var(--gold2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;"><i class="ti ti-calculator"></i> Extension Summary</div><div id="ext-preview-rows"></div></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Payment</label><select id="ext-pay-status" onchange="calcExtension()"><option value="unpaid">Unpaid \u2014 add to balance</option><option value="paid">Paid now</option></select></div>';
+  h+='<div class="form-group" id="ext-method-row" style="display:none;"><label>Method</label><select id="ext-pay-method"><option>Cash</option><option>bKash</option><option>Nagad</option><option>Card</option></select></div></div>';
+  h+='<div class="form-group"><label>Note</label><input type="text" id="ext-note" placeholder="Optional"></div>';
+  h+='<div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="ext-confirm-btn" onclick="confirmExtendStay('+id+')" disabled style="opacity:.5;"><i class="ti ti-check"></i> Confirm</button></div>';
+  showModal(h);
+}
+function calcExtension(){
+  var newCo=document.getElementById('ext-checkout').value;
+  var cur=window._extCurCheckout;
+  var preview=document.getElementById('ext-preview');
+  var btn=document.getElementById('ext-confirm-btn');
+  var ps=(document.getElementById('ext-pay-status')||{}).value||'unpaid';
+  var mr=document.getElementById('ext-method-row');
+  if(mr)mr.style.display=ps==='paid'?'block':'none';
+  if(!newCo||newCo<=cur){if(preview)preview.style.display='none';if(btn){btn.disabled=true;btn.style.opacity='.5';}return;}
+  var nights=Math.round((new Date(newCo)-new Date(cur))/86400000);
+  var rEl=document.getElementById('ext-room');
+  var sel=rEl?rEl.options[rEl.selectedIndex]:null;
+  var rRate=sel&&sel.dataset.rate?parseFloat(sel.dataset.rate):window._extRate;
+  var or=parseFloat((document.getElementById('ext-rate-override')||{}).value)||0;
+  var rate=or>0?or:rRate;
+  var disc=parseFloat((document.getElementById('ext-discount')||{}).value)||0;
+  var charge=Math.max(0,nights*rate-disc);
+  var newTotal=window._extBaseAmount+charge;
+  var rows='<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);"><span>Extension nights</span><span>+'+nights+'n</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);"><span>Rate/night</span><span>'+money(rate)+'</span></div>';
+  if(disc>0)rows+='<div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);color:var(--amber);"><span>Discount</span><span>-'+money(disc)+'</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;font-weight:700;border-bottom:1px solid var(--border);"><span>Extension Charge</span><span>'+money(charge)+'</span></div>';
+  rows+='<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;font-weight:700;color:var(--navy2);"><span>New Total</span><span>'+money(newTotal)+'</span></div>';
+  document.getElementById('ext-preview-rows').innerHTML=rows;
+  if(preview)preview.style.display='block';
+  if(btn){btn.disabled=false;btn.style.opacity='1';}
+  window._extCalc={nights:nights,charge:charge,newTotal:newTotal,rate:rate,newRoom:rEl?rEl.value:null};
+}
+function confirmExtendStay(id){
+  var newCo=document.getElementById('ext-checkout').value;
+  var ps=document.getElementById('ext-pay-status').value;
+  var pm=(document.getElementById('ext-pay-method')||{}).value||'Cash';
+  var note=(document.getElementById('ext-note')||{}).value||'';
+  var calc=window._extCalc;
+  if(!calc||!newCo){notify('Select date.','error');return;}
+  var idx=bookings.findIndex(function(b){return b.id===id;});if(idx<0)return;
+  var b=bookings[idx];
+  var oldRoom=b.room;
+  if(!b.roomHistory)b.roomHistory=[{room:b.room,checkin:b.checkin,checkout:b.checkout,nights:b.nights,rate:Math.round((b.baseAmount||b.amount)/b.nights),amount:b.baseAmount||b.amount}];
+  if(calc.newRoom&&calc.newRoom!==oldRoom){
+    b.roomHistory.push({room:calc.newRoom,checkin:b.checkout,checkout:newCo,nights:calc.nights,rate:calc.rate,amount:calc.charge});
+    b.room=calc.newRoom;
+    var or2=rooms.find(function(r){return r.number===oldRoom;});if(or2)or2.status='vacant';
+    var nr=rooms.find(function(r){return r.number===calc.newRoom;});if(nr)nr.status='occupied';
+  } else {
+    var last=b.roomHistory[b.roomHistory.length-1];
+    last.checkout=newCo;last.nights=(last.nights||0)+calc.nights;last.amount=(last.amount||0)+calc.charge;
+  }
+  b.checkout=newCo;b.nights=(b.nights||0)+calc.nights;
+  b.baseAmount=calc.newTotal;b.amount=calc.newTotal-(b.discAmt||0);b.invoiceTotal=null;
+  if(!b.paymentHistory)b.paymentHistory=[];
+  b.paymentHistory.push({date:todayStr(),type:'extension',nights:calc.nights,amount:calc.charge,method:ps==='paid'?pm:'unpaid',note:note,by:curUser});
+  if(ps==='paid'&&calc.charge>0){
+    var rid=revenues.length?Math.max.apply(null,revenues.map(function(r){return r.id;}))+1:1;
+    revenues.push({id:rid,source:'Room Rent',amount:calc.charge,date:todayStr(),note:b.guest+' Rm '+b.room+' extension +'+calc.nights+'n'});
+  }
+  save();closeModal();
+  notify('\u2714 Stay extended to '+formatDate(newCo)+' (+'+calc.nights+'n)','success');
+  renderFrontDesk();renderBookings();
+}
+
+/* EDIT / DELETE ROOM */
+function editRoom(id){
+  var r=rooms.find(function(x){return x.id===id;});if(!r)return;
+  var opts=['vacant','occupied','maintenance','reserved'].map(function(s){return '<option value="'+s+'"'+(r.status===s?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>';}).join('');
+  var h='<div class="modal-header"><div><div class="modal-title"><i class="ti ti-edit"></i> Edit Room '+r.number+'</div></div><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Room Number</label><input id="er-num" value="'+r.number+'"></div>';
+  h+='<div class="form-group"><label>Floor</label><input id="er-floor" value="'+(r.floor||'')+'"></div></div>';
+  h+='<div class="form-row"><div class="form-group"><label>Type</label><input id="er-type" value="'+r.type+'"></div>';
+  h+='<div class="form-group"><label>Rate/n</label><input type="number" id="er-rate" value="'+(r.rate||0)+'"></div></div>';
+  h+='<div class="form-group"><label>Notes</label><input id="er-notes" value="'+(r.notes||'')+'"></div>';
+  h+='<div class="form-group"><label>Status</label><select id="er-status">'+opts+'</select></div>';
+  h+='<div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveRoomEdit('+id+')"><i class="ti ti-check"></i> Save</button></div>';
+  showModal(h);
+}
+function saveRoomEdit(id){
+  var idx=rooms.findIndex(function(x){return x.id===id;});if(idx<0)return;
+  var nn=(document.getElementById('er-num').value||'').trim();
+  var nt=(document.getElementById('er-type').value||'').trim();
+  var nr=parseInt(document.getElementById('er-rate').value)||0;
+  if(!nn||!nt){notify('Number and type required.','error');return;}
+  var oldNum=rooms[idx].number;
+  if(nn!==oldNum){
+    if(rooms.find(function(r,i){return i!==idx&&r.number===nn;})){notify('Room '+nn+' exists.','error');return;}
+    bookings.forEach(function(b){if(b.room===oldNum)b.room=nn;});
+  }
+  rooms[idx].number=nn;rooms[idx].type=nt;rooms[idx].rate=nr;
+  rooms[idx].floor=(document.getElementById('er-floor').value||'').trim();
+  rooms[idx].notes=(document.getElementById('er-notes').value||'').trim();
+  rooms[idx].status=document.getElementById('er-status').value;
+  save();closeModal();renderSettingsRooms();renderFrontDesk();renderBookings();
+  notify('Room updated','success');
+}
+function deleteRoom(id){
+  var r=rooms.find(function(x){return x.id===id;});if(!r)return;
+  if(r.status==='occupied'){notify('Room is occupied.','error');return;}
+  if(!confirm('Delete Room '+r.number+'?'))return;
+  rooms=rooms.filter(function(x){return x.id!==id;});
+  save();renderSettingsRooms();notify('Room '+r.number+' deleted','error');
+}
+
+/* ADMIN PANEL */
+function switchHotelAdminTab(tab){
+  ['finance','rooms','staff','data'].forEach(function(t){
+    var p=document.getElementById('hAdminPanel-'+t);
+    var b=document.getElementById('hAdminTab-'+t);
+    if(p)p.style.display=t===tab?'block':'none';
+    if(b){var on=t===tab;b.style.background=on?'var(--navy)':'transparent';b.style.color=on?'#E8C96A':'var(--text3)';b.style.fontWeight=on?'700':'600';}
+  });
+  if(tab==='finance')renderHotelAdminFinance();
+  if(tab==='rooms'){renderSettingsRooms();try{renderPricingPanel();}catch(e){}}
+  if(tab==='staff')renderHotelStaffPw();
+  if(tab==='data'){var dz=document.getElementById('h-danger-zone');if(dz)dz.style.display=curRole==='admin'?'block':'none';}
+}
+function renderHotelAdmin(){
+  var isAdmin=curRole==='admin';
+  var sb=document.getElementById('hAdminTab-staff');if(sb)sb.style.display=isAdmin?'flex':'none';
+  switchHotelAdminTab(isAdmin?'finance':'rooms');
+}
+function renderSettings(){renderSettingsRooms();renderHotelAdmin();}
+function renderHotelAdminFinance(){
+  var isAdmin=curRole==='admin';
+  var tR=revenues.reduce(function(s,r){return s+r.amount;},0);
+  var tE=expenses.reduce(function(s,e){return s+e.amount;},0);
+  var profit=tR-tE;
+  var ci=bookings.filter(function(b){return b.status==='checked-in';}).length;
+  var st=document.getElementById('h-admin-stats');
+  if(st)st.innerHTML=
+    '<div class="metric"><div class="metric-icon"><i class="ti ti-bed"></i></div><div class="metric-value">'+ci+'</div><div class="metric-label">Checked In</div></div>'+
+    '<div class="metric gold"><div class="metric-icon"><i class="ti ti-receipt"></i></div><div class="metric-value">'+(isAdmin?money(tR):'\ud83d\udd12')+'</div><div class="metric-label">Revenue</div></div>'+
+    '<div class="metric red"><div class="metric-icon"><i class="ti ti-trending-down"></i></div><div class="metric-value">'+(isAdmin?money(tE):'\ud83d\udd12')+'</div><div class="metric-label">Expenses</div></div>'+
+    '<div class="metric '+(profit>=0?'green':'red')+'"><div class="metric-icon"><i class="ti ti-chart-line"></i></div><div class="metric-value">'+(isAdmin?money(profit):'\ud83d\udd12')+'</div><div class="metric-label">Profit</div></div>';
+  if(!isAdmin){['h-admin-rev-chart','h-admin-pnl','h-admin-rev-list'].forEach(function(id){var el=document.getElementById(id);if(el)el.innerHTML='<div style="text-align:center;padding:28px;color:var(--text3);"><i class="ti ti-lock" style="font-size:28px;display:block;margin-bottom:8px;"></i>Admin only</div>';});return;}
+  var rm={};revenues.forEach(function(r){var m=(r.date||'').substring(0,7);if(m)rm[m]=(rm[m]||0)+r.amount;});
+  var months=Object.keys(rm).sort().slice(-6);
+  var maxR=months.length?Math.max.apply(null,months.map(function(m){return rm[m];})):1;
+  var ch=document.getElementById('h-admin-rev-chart');
+  if(ch)ch.innerHTML=!months.length?'<div style="text-align:center;padding:28px;color:var(--text3);">No revenue yet.</div>':months.map(function(m){var pct=Math.round((rm[m]/maxR)*100);var lbl=new Date(m+'-01').toLocaleDateString('en-GB',{month:'short',year:'2-digit'});return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><div style="width:44px;font-size:10px;color:var(--text3);text-align:right;">'+lbl+'</div><div style="flex:1;height:22px;background:var(--bg3);border-radius:4px;overflow:hidden;"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--navy),var(--gold));"></div></div><div style="width:72px;font-size:11px;font-weight:700;text-align:right;">'+money(rm[m])+'</div></div>';}).join('');
+  var pn=document.getElementById('h-admin-pnl');
+  if(pn)pn.innerHTML=[{l:'Revenue',v:tR,c:'var(--green2)'},{l:'Expenses',v:tE,c:'var(--red)'},{l:'Profit',v:profit,c:profit>=0?'var(--green2)':'var(--red)'}].map(function(r){return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);"><span style="font-size:12px;color:var(--text2);">'+r.l+'</span><span style="font-size:15px;font-weight:700;color:'+r.c+';">'+money(r.v)+'</span></div>';}).join('');
+  var rl=document.getElementById('h-admin-rev-list');
+  if(rl){var recent=revenues.slice().sort(function(a,b){return(b.date||'').localeCompare(a.date||'');}).slice(0,15);rl.innerHTML=!recent.length?'<div style="text-align:center;padding:28px;color:var(--text3);">No revenue.</div>':'<table style="width:100%;border-collapse:collapse;font-size:12px;"><thead><tr style="background:var(--bg3);"><th style="padding:8px;text-align:left;font-size:10px;text-transform:uppercase;color:var(--text3);">Date</th><th style="padding:8px;text-align:left;font-size:10px;text-transform:uppercase;color:var(--text3);">Source</th><th style="padding:8px;text-align:left;font-size:10px;text-transform:uppercase;color:var(--text3);">Note</th><th style="padding:8px;text-align:right;font-size:10px;text-transform:uppercase;color:var(--text3);">Amount</th><th></th></tr></thead><tbody>'+recent.map(function(r){return '<tr style="border-bottom:1px solid var(--border);"><td style="padding:8px;color:var(--text3);">'+r.date+'</td><td style="padding:8px;font-weight:600;">'+r.source+'</td><td style="padding:8px;color:var(--text2);">'+(r.note||'\u2014')+'</td><td style="padding:8px;text-align:right;font-weight:700;color:var(--green2);">'+money(r.amount)+'</td><td style="padding:8px;text-align:center;"><button class="btn sm danger" onclick="deleteRevEntry('+r.id+')" style="padding:2px 8px;"><i class="ti ti-trash"></i></button></td></tr>';}).join('')+'</tbody></table>';}
+}
+function openAddRevenue(){
+  var h='<div class="modal-header"><div><div class="modal-title"><i class="ti ti-receipt"></i> Add Revenue</div></div><button class="modal-close" onclick="closeModal()"><i class="ti ti-x"></i></button></div>';
+  h+='<div class="form-group"><label>Source</label><select id="rev-src"><option>Room Rent</option><option>Food &amp; Beverage</option><option>Laundry</option><option>Spa</option><option>Other</option></select></div>';
+  h+='<div class="form-group"><label>Amount</label><input type="number" id="rev-amt" min="1"></div>';
+  h+='<div class="form-group"><label>Date</label><input type="date" id="rev-date" value="'+todayStr()+'"></div>';
+  h+='<div class="form-group"><label>Note</label><input type="text" id="rev-note"></div>';
+  h+='<div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn success" onclick="saveRevEntry()"><i class="ti ti-check"></i> Save</button></div>';
+  showModal(h);
+}
+function saveRevEntry(){
+  var amt=parseFloat(document.getElementById('rev-amt').value)||0;
+  if(!amt){notify('Enter amount','error');return;}
+  var id=revenues.length?Math.max.apply(null,revenues.map(function(r){return r.id;}))+1:1;
+  revenues.push({id:id,source:document.getElementById('rev-src').value,amount:amt,date:document.getElementById('rev-date').value,note:document.getElementById('rev-note').value});
+  save();closeModal();notify('Added '+money(amt),'success');renderHotelAdminFinance();
+}
+function deleteRevEntry(id){if(!confirm('Delete?'))return;revenues=revenues.filter(function(r){return r.id!==id;});save();notify('Deleted','error');renderHotelAdminFinance();}
+function renderHotelStaffPw(){
+  var el=document.getElementById('h-staff-pw-grid');if(!el)return;
+  if(curRole!=='admin'){el.innerHTML='<div style="text-align:center;padding:28px;color:var(--text3);"><i class="ti ti-lock" style="font-size:28px;display:block;margin-bottom:8px;"></i>Admin only</div>';return;}
+  var html='';
+  ['staff','staff2'].forEach(function(u){
+    var dn=u;try{var rn=JSON.parse(localStorage.getItem('a_renames')||'{}');if(rn[u])dn=rn[u];}catch(e){}
+    html+='<div style="border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--bg2);">';
+    html+='<div style="font-weight:700;margin-bottom:10px;"><i class="ti ti-user"></i> '+dn+'</div>';
+    html+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+    html+='<input type="text" id="hpw-name-'+u+'" placeholder="Username" value="'+dn+'" style="flex:1;min-width:120px;">';
+    html+='<input type="password" id="hpw-pass-'+u+'" placeholder="New password" style="flex:1;min-width:120px;">';
+    html+='<button class="btn sm primary" onclick="saveHotelStaffPw(\u0027'+u+'\u0027)"><i class="ti ti-check"></i> Save</button>';
+    html+='</div></div>';
+  });
+  el.innerHTML=html;
+}
+function saveHotelStaffPw(u){
+  var nn=(document.getElementById('hpw-name-'+u)||{}).value||'';
+  var np=(document.getElementById('hpw-pass-'+u)||{}).value||'';
+  if(!nn.trim()){notify('Username required.','error');return;}
+  if(np)localStorage.setItem('a_pass_'+nn.trim(),np);
+  if(nn.trim()!==u){var rn=JSON.parse(localStorage.getItem('a_renames')||'{}');rn[u]=nn.trim();localStorage.setItem('a_renames',JSON.stringify(rn));}
+  try{if(typeof loadPersistedUsers==='function')loadPersistedUsers();}catch(e){}
+  notify('Updated: '+nn,'success');renderHotelStaffPw();
+}
+function hotelClearAll(){
+  if(curRole!=='admin'){notify('Admin only.','error');return;}
+  if(!confirm('Delete ALL hotel data?'))return;
+  rooms=[];bookings=[];revenues=[];expenses=[];
+  ['ga_rooms','ga_bookings','ga_revenues','ga_expenses','ga_guests','ga_loyalty','ga_surveys','ga_pricing'].forEach(function(k){localStorage.removeItem(k);});
+  notify('Cleared.','error');renderFrontDesk();renderBookings();
+}
+
+/* INVOICE SYNC + MODE */
+function switchInvMode(mode){
+  window._invMode=mode;
+  var rP=document.getElementById('invpanel-room');
+  var eP=document.getElementById('invpanel-extras');
+  if(rP)rP.style.display=mode==='room'?'block':'none';
+  if(eP)eP.style.display=mode==='extras'?'block':'none';
+  var rB=document.getElementById('invmode-room');
+  var eB=document.getElementById('invmode-extras');
+  if(rB){rB.style.background=mode==='room'?'var(--navy)':'transparent';rB.style.color=mode==='room'?'#E8C96A':'var(--text3)';rB.style.fontWeight=mode==='room'?'700':'600';}
+  if(eB){eB.style.background=mode==='extras'?'var(--navy)':'transparent';eB.style.color=mode==='extras'?'#E8C96A':'var(--text3)';eB.style.fontWeight=mode==='extras'?'700':'600';}
+  syncInvoice();
+}
+function syncInvoice(){
+  renderInvoice();/* auto-computes statuses into hidden inputs first */
+  updatePaySummary();
+}
+function updatePaySummary(){
+  var id=parseInt((document.getElementById('inv-select')||{}).value||0);
+  var sEl=document.getElementById('inv-pay-summary');
+  var rowsEl=document.getElementById('inv-pay-summary-rows');
+  var tEl=document.getElementById('inv-summary-title');
+  if(!id||!sEl){if(sEl)sEl.style.display='none';return;}
+  var b=bookings.find(function(x){return x.id===id;});if(!b){sEl.style.display='none';return;}
+  var mode=window._invMode||'room';
+  var disc=parseFloat((document.getElementById('inv-discount')||{}).value)||0;
+  var base=b.baseAmount||b.amount;
+  var roomTotal=Math.max(0,base-disc);
+  var extras=invExtras.filter(function(x){return x.desc&&x.rate>0;});
+  var extrasTotal=extras.reduce(function(s,x){return s+x.qty*x.rate;},0);
+  var grandTotal=roomTotal+extrasTotal;
+  var advance=b.advance||0;
+  sEl.style.display='block';
+  var rows='';
+  if(mode==='room'){
+    if(tEl)tEl.textContent='ROOM PAYMENT';
+    var advR=Math.min(advance,grandTotal);
+    var rBal=Math.max(0,grandTotal-advR);
+    rows+='<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:12px;color:var(--text2);"><span>Room Charge</span><span style="font-weight:600;color:var(--text);">'+money(roomTotal)+'</span></div>';
+    if(extras.length)rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:11px;color:var(--text2);"><span>Extras Total</span><span style="color:var(--text);">'+money(extrasTotal)+'</span></div>';
+    rows+='<div style="height:1px;background:var(--border);margin:4px 0;"></div>';
+    if(advR>0)rows+='<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;color:var(--green2);"><span>\u2714 Advance Paid</span><span style="font-weight:700;">\u2212'+money(advR)+'</span></div>';
+    rows+='<div style="height:1px;background:var(--border);margin:4px 0;"></div>';
+    if(rBal<=0){rows+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--green-bg);border:1.5px solid var(--green-bd);border-radius:7px;margin-top:6px;"><span style="font-size:12px;font-weight:800;color:var(--green2);text-transform:uppercase;letter-spacing:.8px;"><i class="ti ti-check"></i> Fully Settled</span><span style="font-size:15px;font-weight:800;color:var(--green2);">\u09f3 0</span></div>';}
+    else{rows+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(192,57,43,.06);border:1.5px solid rgba(192,57,43,.3);border-radius:7px;margin-top:6px;"><span style="font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.8px;"><i class="ti ti-alert-circle"></i> Balance Due</span><span style="font-size:15px;font-weight:800;color:var(--red);">'+money(rBal)+'</span></div>';}
+  } else {
+    if(tEl)tEl.textContent='EXTRAS PAYMENT';
+    if(!extras.length){rows='<div style="text-align:center;padding:12px;color:var(--text3);font-size:12px;"><i class="ti ti-package-off" style="font-size:20px;display:block;margin-bottom:5px;"></i>No extras added yet</div>';}
+    else{
+      var extrasAdvance=b.extrasAdvance||0;
+      var eBal=Math.max(0,extrasTotal-extrasAdvance);
+      extras.forEach(function(x){rows+='<div style="display:flex;justify-content:space-between;padding:4px 0;font-size:11px;color:var(--text2);"><span>'+x.desc+(x.qty>1?' \u00d7 '+x.qty:'')+'</span><span style="color:var(--text);">'+money(x.qty*x.rate)+'</span></div>';});
+      rows+='<div style="height:1px;background:var(--border);margin:5px 0;"></div>';
+      rows+='<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;font-weight:700;"><span>Extras Total</span><span>'+money(extrasTotal)+'</span></div>';
+      rows+='<div style="height:1px;background:var(--border);margin:4px 0;"></div>';
+      if(extrasAdvance>0)rows+='<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:12px;color:var(--green2);"><span>\u2714 Paid</span><span style="font-weight:700;">\u2212'+money(Math.min(extrasAdvance,extrasTotal))+'</span></div>';
+      rows+='<div style="height:1px;background:var(--border);margin:4px 0;"></div>';
+      if(eBal<=0){rows+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--green-bg);border:1.5px solid var(--green-bd);border-radius:7px;margin-top:6px;"><span style="font-size:12px;font-weight:800;color:var(--green2);text-transform:uppercase;letter-spacing:.8px;"><i class="ti ti-check"></i> Extras Settled</span><span style="font-size:15px;font-weight:800;color:var(--green2);">\u09f3 0</span></div>';}
+      else{rows+='<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(192,57,43,.06);border:1.5px solid rgba(192,57,43,.3);border-radius:7px;margin-top:6px;"><span style="font-size:12px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.8px;"><i class="ti ti-alert-circle"></i> Extras Balance</span><span style="font-size:15px;font-weight:800;color:var(--red);">'+money(eBal)+'</span></div>';}
+    }
+  }
+  if(rowsEl)rowsEl.innerHTML=rows;
+}
+
+/* WhatsApp Campaign */
+function waCampaignStart(contacts,message){window._waC={contacts:contacts,message:message,idx:0,sent:[]};waCampaignSendNext();}
+function waCampaignSendNext(){
+  var d=window._waC;if(!d)return;
+  var total=d.contacts.length;
+  if(d.idx>=total){waCampaignFinish();return;}
+  var ct=d.contacts[d.idx];
+  var num=(ct.phone||'').replace(/[^0-9]/g,'');
+  var msg=d.message.replace('{name}',ct.name||ct.guest||'Guest');
+  var h='<div style="padding:14px;"><div style="font-size:11px;color:var(--text3);margin-bottom:8px;">'+(d.idx+1)+' of '+total+'</div>';
+  h+='<div style="font-weight:700;font-size:15px;margin-bottom:4px;">'+(ct.name||ct.guest||'Guest')+'</div>';
+  h+='<div style="font-size:12px;color:var(--text3);margin-bottom:14px;">'+num+'</div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;">';
+  if(num)h+='<a href="https://wa.me/'+num+'?text='+encodeURIComponent(msg)+'" target="_blank" onclick="waCampaignMarkSent('+d.idx+')" style="text-decoration:none"><button class="btn" style="background:#25d366;border-color:#25d366;color:#fff"><i class="ti ti-brand-whatsapp"></i> Send</button></a>';
+  h+='<button class="btn" onclick="waCampaignMarkSent('+d.idx+');closeModal();waCampaignSendNext()">Next</button>';
+  h+='<button class="btn" onclick="closeModal()">Stop</button></div></div>';
+  showModal(h);
+}
+function waCampaignMarkSent(idx){var d=window._waC;if(d&&d.sent.indexOf(idx)<0)d.sent.push(idx);if(d)d.idx=idx+1;}
+function waCampaignFinish(){var d=window._waC;closeModal();notify('\u2714 Done \u2014 '+(d?d.sent.length:0)+'/'+(d?d.contacts.length:0)+' sent','success');window._waC=null;}
 
 </script>
 
